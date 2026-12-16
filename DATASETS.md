@@ -13,7 +13,6 @@ Used only in earlier or side work, not in this zip:
 
 | Dataset | Official page | Licence |
 |---|---|---|
-| UCI Heart Disease | https://archive.ics.uci.edu/dataset/45/heart+disease | CC BY 4.0 |
 | ACDC (heart MRI) | https://www.creatis.insa-lyon.fr/Challenge/acdc/databases.html | CC BY-NC-SA 4.0 |
 | MUSIC 1.0.1 (heart failure) | https://physionet.org/content/music-sudden-cardiac-death/1.0.1/ | Open Database License |
 | MIMIC-IV demo 2.2 | https://physionet.org/content/mimic-iv-demo/2.2/ | Open Database License |
