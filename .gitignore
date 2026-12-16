@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+data/*/
+!data/ptbxl/
+data/ptbxl/*
+!data/ptbxl/prepared/
+data/ptbxl/prepared/*
+!data/ptbxl/prepared/scaler.json
+runs/emidec/ckpt/
+runs/emidec/predictions/
+runs/emidec/demo_answers.json
+*.pt

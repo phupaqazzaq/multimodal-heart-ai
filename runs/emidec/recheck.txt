@@ -1,0 +1,23 @@
+LR bed                  0.867
+LR bed+ultrasound       0.869
+LR bed+blood            0.942
+LR bed+troponin         0.939
+LR all                  0.934
+LR all no ultrasound    0.940
+LR ultrasound only      0.513
+LR troponin only        0.924
+lr_all                  0.934
+mri                     0.902
+mri_ecg                 0.940
+mri_bed                 0.909
+mri_all                 0.938
+scar_mri                0.951
+avg_mri_all             0.950
+mri_bed minus mri: +0.007 (-0.025 to +0.041), better in 2 of 5
+mri_all minus mri: +0.036 (+0.000 to +0.079), better in 5 of 5
+mri_all minus lr_all: +0.004 (-0.037 to +0.045), better in 3 of 5
+avg_mri_all minus mri: +0.048 (+0.013 to +0.094), better in 5 of 5
+avg_mri_all minus lr_all: +0.015 (-0.013 to +0.047), better in 5 of 5
+LR bed+ultrasound minus LR bed: +0.002 (-0.014 to +0.017), better in 4 of 5
+LR bed+blood minus LR bed: +0.075 (+0.024 to +0.133), better in 5 of 5
+LR all minus LR all no ultrasound: -0.006 (-0.014 to -0.001), better in 0 of 5
