@@ -6,6 +6,8 @@ data/ptbxl/*
 !data/ptbxl/prepared/
 data/ptbxl/prepared/*
 !data/ptbxl/prepared/scaler.json
+!data/ptbxl/prepared/meta.csv
+!data/ptbxl/prepared/meta_base.csv
 runs/emidec/ckpt/
 runs/emidec/predictions/
 runs/emidec/demo_answers.json

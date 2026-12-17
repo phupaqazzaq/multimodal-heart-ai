@@ -1,6 +1,6 @@
 """v1 with the ECG branch from the research literature: a 1-D ResNet on the raw 100 Hz signal.
 
-    envs/stage1/Scripts/python.exe code/research_ecg/train_signal.py --version {Asig,Csig} --seed S [--epochs 50]
+    python code/research_ecg/train_signal.py --version {Asig,Csig,C0sig} --seed S [--epochs 50]
 
 ECG branch: our own re-implementation (not a copy; the original code is GPL-3.0) of "resnet1d_wang" as
 configured in Strodthoff, Wagner, Schaeffter, Samek (2021), "Deep Learning for ECG Analysis: Benchmarks and
@@ -33,7 +33,9 @@ import common as C  # noqa: E402
 OUT = ROOT / "runs/research_ecg/results"
 SIG = ROOT / "data/ptbxl/cache/signals100_f32.npy"
 WIN, STRIDE = 250, 125
-VERS = {"Asig": "A", "Csig": "C"}           # which v1 version's inputs each one mirrors
+VERS = {"Asig": "A", "Csig": "C", "C0sig": "C"}   # which v1 version's inputs each one mirrors
+# C0sig = fair control for Csig: same network, same training recipe (random input hiding), but the details are
+# always marked missing, in training and in testing. Csig minus C0sig is what the details themselves add.
 
 
 class Block(nn.Module):
@@ -130,6 +132,8 @@ def main():
     S = ((S - mu) / sd).astype(np.float32)
     tab = C.tab_ptbxl(m, sc); Y = m[C.GROUPS].to_numpy().astype(np.float32)
     em0 = np.zeros(len(m), dtype=np.float32)
+    if a.version == "C0sig":
+        tab, _ = C.apply_condition(tab, em0, "noDetails")
     model = SignalNet(a.version).to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=1e-2, weight_decay=1e-2)
     steps = a.epochs * int(np.ceil(len(tr) / 128))
@@ -144,7 +148,7 @@ def main():
             st = rng.integers(0, 1000 - WIN + 1, len(b))
             x = np.stack([S[i, k:k + WIN] for i, k in zip(b, st)])
             tb = tab[b].copy(); em = em0[b].copy()
-            if a.version == "Csig" and a.p_drop > 0:       # v1's modality dropout, mutually exclusive
+            if a.version in ("Csig", "C0sig") and a.p_drop > 0:       # v1's modality dropout, mutually exclusive
                 u = rng.random(len(b)); p = a.p_drop
                 em[u < p] = 1.0
                 det = (u >= p) & (u < 2 * p)

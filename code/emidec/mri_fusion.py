@@ -1,6 +1,6 @@
 """Heart MRI + ECG finding + patient details -> one neural network (EMIDEC, same patients).
 
-    envs/stage1/Scripts/python.exe code/emidec/mri_fusion.py selftest | train [--repeats 5] | shuffle | evaluate
+    python code/emidec/mri_fusion.py selftest | train [--repeats 5] | shuffle | evaluate
 
   finder   small U-Net on the whole picture (3 mm) -> where the heart is. Trained inside each training fold.
   MRI      heart crop, 128 x 128 at 1.25 mm, every slice -> ResNet18 encoder -> 64 numbers per slice -> mean + max = 128

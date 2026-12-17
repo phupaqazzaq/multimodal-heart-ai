@@ -1,6 +1,6 @@
 """Cache PTB-XL 100 Hz signals for the research ECG model, in v1's meta.csv row order.
 
-    envs/stage1/Scripts/python.exe code/research_ecg/build_signal_cache.py
+    python code/research_ecg/build_signal_cache.py
 
 Writes data/ptbxl/cache/signals100_f32.npy (21388, 1000, 12) float32 mV, leads in PTB-XL order
 (I, II, III, aVR, aVL, aVF, V1-V6), NaN -> 0. Written by the lead Claude session (AI), 2026-12-14.
@@ -24,6 +24,7 @@ def main():
     base = pd.read_csv(ROOT / "data/ptbxl/prepared/meta_base.csv")[["ecg_id", "filename_lr"]]
     m = m.merge(base, on="ecg_id", how="left", validate="one_to_one")
     assert m.filename_lr.notna().all()
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     arr = np.lib.format.open_memmap(OUT, mode="w+", dtype=np.float32, shape=(len(m), 1000, 12))
 
     def load(i):

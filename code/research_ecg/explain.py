@@ -1,6 +1,6 @@
 """What does the multimodal model (Csig) look at? Hide one input at a time on the test ECGs and measure the AUROC lost.
 
-    envs/stage1/Scripts/python.exe code/research_ecg/explain.py
+    python code/research_ecg/explain.py
 
 Occlusion test: each of the 12 leads is replaced by that lead's training average (0 after scaling); each patient detail is
 set to "missing". 5 trained models, test fold 10. Sanity check: a lead hidden twice changes nothing more, and blood pressure

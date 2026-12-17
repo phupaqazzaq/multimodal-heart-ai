@@ -53,6 +53,32 @@
     ]
    }
   },
+  "C0sig": {
+   "label": "control: trained exactly as Csig, details always marked missing",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "macro_auroc": {
+    "mean": 0.9303709356553508,
+    "sd": 0.0017316077300475517,
+    "ci95": [
+     0.9235,
+     0.9369
+    ]
+   },
+   "macro_f1": {
+    "mean": 0.7518090806676666,
+    "sd": 0.003556603761671505,
+    "ci95": [
+     0.7375,
+     0.7651
+    ]
+   }
+  },
   "Csig-noDetails": {
    "label": "Csig with details left out at test",
    "seeds": [
@@ -165,6 +191,42 @@
   }
  },
  "differences": {
+  "Csig minus C0sig": {
+   "macro_auroc": {
+    "mean": 0.002215524790918133,
+    "ci95": [
+     0.0004,
+     0.0041
+    ],
+    "seeds_won": "4 of 5"
+   },
+   "macro_f1": {
+    "mean": 0.005435173778267299,
+    "ci95": [
+     0.0001,
+     0.0109
+    ],
+    "seeds_won": "4 of 5"
+   }
+  },
+  "C0sig minus Asig": {
+   "macro_auroc": {
+    "mean": 0.0007019363907655451,
+    "ci95": [
+     -0.0006,
+     0.002
+    ],
+    "seeds_won": "3 of 5"
+   },
+   "macro_f1": {
+    "mean": 0.00017524715335726082,
+    "ci95": [
+     -0.0046,
+     0.0046
+    ],
+    "seeds_won": "2 of 5"
+   }
+  },
   "Csig minus Asig": {
    "macro_auroc": {
     "mean": 0.002917461181683678,

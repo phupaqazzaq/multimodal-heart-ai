@@ -1,8 +1,8 @@
 """Compare the research ECG model (raw signal) with v1's image models on PTB-XL fold 10.
 
-    envs/stage1/Scripts/python.exe code/research_ecg/evaluate_signal.py
+    python code/research_ecg/evaluate_signal.py
 
-Versions: Asig, Csig, Csig-noDetails, Csig-noECG (runs/research_ecg/results) and v1's A, C
+Versions: Asig, Csig, C0sig (fair control), Csig-noDetails, Csig-noECG (runs/research_ecg/results) and v1's A, C
 (runs/multimodal_demo/results). Per seed: macro AUROC and macro F1 (per-group thresholds that maximise F1
 on the validation fold 9, as v1). Mean over seeds with a 95% range from resampling test PATIENTS 2,000 times
 (same resamples for all versions, so differences are paired); seeds won for same-seed pairs.
@@ -22,11 +22,12 @@ import common as C  # noqa: E402
 
 R_SIG = ROOT / "runs/research_ecg/results"
 R_V1 = ROOT / "runs/multimodal_demo/results"
-SRC = {"Asig": R_SIG, "Csig": R_SIG, "Csig-noDetails": R_SIG, "Csig-noECG": R_SIG, "A": R_V1, "C": R_V1}
+SRC = {"Asig": R_SIG, "Csig": R_SIG, "C0sig": R_SIG, "Csig-noDetails": R_SIG, "Csig-noECG": R_SIG, "A": R_V1, "C": R_V1}
 LABEL = {"A": "v1 ECG image only", "C": "v1 ECG image + details",
          "Asig": "research ECG signal model only", "Csig": "research ECG signal model + details",
+         "C0sig": "control: trained exactly as Csig, details always marked missing",
          "Csig-noDetails": "Csig with details left out at test", "Csig-noECG": "Csig with the ECG left out at test"}
-PAIRS = [("Csig", "Asig"), ("Csig", "Csig-noDetails"), ("Asig", "A"), ("Csig", "C")]
+PAIRS = [("Csig", "C0sig"), ("C0sig", "Asig"), ("Csig", "Asig"), ("Csig", "Csig-noDetails"), ("Asig", "A"), ("Csig", "C")]
 N_BOOT = 2000
 
 

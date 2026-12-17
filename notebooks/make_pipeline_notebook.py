@@ -1,9 +1,9 @@
 """Build notebooks/training_pipeline.ipynb: the whole training process of the multimodal models, step by step.
 
-    envs/stage1/Scripts/python.exe notebooks/make_pipeline_notebook.py
-    cd notebooks && ../envs/stage1/Scripts/python.exe -m jupyter nbconvert --to notebook --execute --inplace \
+    python notebooks/make_pipeline_notebook.py
+    cd notebooks && python -m jupyter nbconvert --to notebook --execute --inplace \
         --ExecutePreprocessor.timeout=-1 training_pipeline.ipynb
-    ../envs/stage1/Scripts/python.exe -m jupyter nbconvert --to html training_pipeline.ipynb
+    python -m jupyter nbconvert --to html training_pipeline.ipynb
 
 It goes into the package, so it shows EMIDEC only as totals and scores, never single patients or pictures.
 Written by Claude (AI), 2026-12-17.
@@ -68,7 +68,7 @@ print("Graphics card:", torch.cuda.get_device_name(0) if DEV.type == "cuda" else
 
 ## A1. The data, and how it is split
 
-The split was made by the PTB-XL authors. Training ECGs teach the model, validation ECGs choose the best epoch, and test ECGs are used **once**, at the end."""),
+The split was made by the PTB-XL authors. Training ECGs teach the model, validation ECGs choose the best epoch, and test ECGs only measure the score. They are never used for training or for choosing an epoch. During the whole project about 13 model versions were scored on this same test set, so small differences deserve caution."""),
          code("""meta, scaler = C.load_meta(), C.load_scaler()
 tr, va, te = (np.where(meta.split == s)[0] for s in ("train", "val", "test"))
 who = {s: set(meta.patient_id[meta.split == s]) for s in ("train", "val", "test")}
@@ -191,7 +191,16 @@ five = pd.DataFrame({"ECG only": [saved("Asig", s) for s in range(5)], "ECG + de
 five["gain"] = five["ECG + details"] - five["ECG only"]; n_better = int((five.gain > 0).sum()); five.loc["average"] = five.mean()
 print(f"Adding the details is better in {n_better} of 5 runs. The run trained above repeats run 1.")
 five.style.format("{:.4f}")"""),
-         md("""The gain is **small but consistent**. The reason: doctors chose these five groups by reading the ECG itself, so the ECG already holds almost all of the answer.
+         md("""**Is that gain really from the details?** Not only. The combined model was also trained with inputs hidden at random, and the ECG-only model was not. So the project ran a fair control: the same network and the same training, but with the details **always marked missing**. The rule was written before the runs: the details help only if the 95% range is above 0 and at least 4 of 5 runs agree."""),
+         code("""control = [saved("C0sig", s) for s in range(5)]
+fair = pd.DataFrame({"control: details always missing": control, "ECG + details": [saved("Csig", s) for s in range(5)]}, index=[f"run {s + 1}" for s in range(5)])
+fair["gain from the details"] = fair.iloc[:, 1] - fair.iloc[:, 0]; fair_better = int((fair.iloc[:, 2] > 0).sum()); fair.loc["average"] = fair.mean()
+lo, hi = json.loads((SAVED / "metrics.json").read_text())["differences"]["Csig minus C0sig"]["macro_auroc"]["ci95"]
+print(f"Fair gain: {fair.iloc[-1, 2]:+.4f} (95% range {lo:+.4f} to {hi:+.4f}), better in {fair_better} of 5 runs.")
+fair.style.format("{:.4f}")"""),
+         md("""The details pass the rule, but **only just**: the gain is about 0.002. The range counts different test patients, not the luck of each training run; counting both, it would touch 0. Part of the gain may also come from whether height and weight were recorded, not from their values.
+
+The gain is small because doctors chose these five groups by reading the ECG itself, so the ECG already holds almost all of the answer.
 
 ## A7. Does the model really use both kinds of data?
 
@@ -254,28 +263,32 @@ plt.tight_layout(); plt.show()"""),
 
 ## B4. The full result: all 100 patients, 5 repeats"""),
          code("""res = json.loads((ROOT / "runs/emidec/metrics.json").read_text())
-names = {"mri": "MRI only", "mri_ecg": "MRI + ECG finding", "mri_bed": "MRI + ECG finding + simple details", "mri_all": "MRI + everything", "lr_all": "No MRI: everything else"}
+names = {"mri": "MRI only", "mri_ecg": "MRI + ECG finding", "mri_bed": "MRI + ECG finding + simple details", "mri_all": "MRI + everything", "lr_all": "No MRI: everything else", "scar_mri": "Amount of damage drawn from the MRI alone (not planned)"}
 fig, ax = plt.subplots(figsize=(9, 2.9))
 for k, (v, n) in enumerate(names.items()):
     r = res[v]; ax.plot([r["lo"], r["hi"]], [k, k], color=BLUE, lw=2, solid_capstyle="round"); ax.plot(r["auroc"], k, "o", color=BLUE, ms=8, mec="white", mew=2)
     ax.annotate(f"{r['auroc']:.3f}", (r["auroc"], k), xytext=(0, 8), textcoords="offset points", ha="center", color=INK)
 ax.set_yticks(range(len(names)), names.values(), color=INK); ax.invert_yaxis(); ax.set_ylim(len(names) - .6, -.8); ax.set_xlabel("AUROC (dot) and 95% range (line)"); ax.grid(axis="y", visible=False)
 ax.set_title("The ranges overlap: 100 patients are too few to separate the versions", loc="left", color=INK); plt.tight_layout(); plt.show()
-pd.DataFrame({names[v]: {"AUROC": res[v]["auroc"], "95% range, low": res[v]["lo"], "95% range, high": res[v]["hi"], "right out of 100 (average)": res[v]["right"]} for v in names}).T"""),
+pd.DataFrame({names[v]: {"AUROC": res[v]["auroc"], "95% range, low": res[v]["lo"], "95% range, high": res[v]["hi"], "right out of 100 (average)": res[v].get("right", np.nan)} for v in names}).T"""),
          code("""gain, lo, hi, better = res["diff"]["mri_all-mri"]
 print(f"MRI + everything minus MRI only: {gain:+.3f} (95% range {lo:+.3f} to {hi:+.3f}), better in {better} of 5 repeats.")
 print("The range includes 0, so the gain is likely but NOT proven.")
 mixed = pd.concat([pd.read_csv(f) for f in (ROOT / "runs/emidec/predictions").glob("shuffled_rep*.csv")])
-print(f"\\nLeak check: trained on mixed-up labels, the model scores {roc_auc_score(mixed.y, mixed.mri_all):.3f}. It should be about 0.5 (guessing).")"""),
-         md("""Two honest points. The other inputs **without any MRI** already score 0.934, so this test does not show that the MRI adds something on top of them. And the planned main question, adding only the ECG finding and simple details to the MRI, showed no clear gain (0.902 to 0.909)."""),
+print(f"\\nMixed-up labels: the model scores {roc_auc_score(mixed.y, mixed.mri_all):.3f}. It should be about 0.5 (guessing).")
+print("This shows that test patients do not leak into training. It cannot show whether an input already contains the diagnosis.")"""),
+         md("""Three honest points:
+- The other inputs **without any MRI** already score 0.934, so this test does not show that the MRI adds something on top of them.
+- The planned main question, adding only the ECG finding and simple details to the MRI, showed no clear gain (0.902 to 0.909).
+- The amount of damage that the decoder draws from the **MRI alone** scores 0.951, and no joined model beat it. That check was not planned, and the doctors' outlines it learned from exist only for patients with damage."""),
          md("""# Summary"""),
          code("""pd.DataFrame([
-    ["A. ECG recording + details", f"{five.loc['average', 'ECG only']:.3f} (ECG only)", f"{five.loc['average', 'ECG + details']:.3f}", f"Small but consistent gain: better in {n_better} of 5 runs"],
-    ["B. Heart MRI + ECG finding + details", f"{res['mri']['auroc']:.3f} (MRI only)", f"{res['mri_all']['auroc']:.3f}", "Larger gain, not proven: only 100 patients"]],
+    ["A. ECG recording + details", f"{five.loc['average', 'ECG only']:.3f} (ECG only)", f"{five.loc['average', 'ECG + details']:.3f}", f"The details themselves add about {fair.iloc[-1, 2]:.3f} in a fair test, only just above 0"],
+    ["B. Heart MRI + ECG finding + details", f"{res['mri']['auroc']:.3f} (MRI only)", f"{res['mri_all']['auroc']:.3f}", "Larger gain, not proven: only 100 patients. The damage drawn from the MRI alone scores 0.951"]],
     columns=["Model", "One kind of data", "Combined", "What it means"]).style.hide(axis="index")"""),
          md("""**Limits**
 - In part A, the labels come from the ECG itself, so other data can only add a little.
-- In part B, the diagnosis was made partly from the same MRI, which makes the MRI look strong.
+- In part B, the diagnosis was made from the same MRI together with clinical information, which makes both look strong.
 - Neither model has been tested on patients from another hospital.
 
 **Next step:** a larger dataset where the diagnosis comes from a different test than the model's inputs, such as ECG recordings with diagnoses from heart ultrasound.""")]
