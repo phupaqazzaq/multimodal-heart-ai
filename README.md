@@ -26,11 +26,10 @@ AUROC: 0.5 is guessing and 1.0 is perfect. Both models sort patients into known 
 | `demo/` | The demo. It runs in the browser: the main model with 42 test ECGs |
 | `demo/model-flow.html` | Every step of both models, from input to answer |
 | `figures/` | Flow diagrams of both models |
-| `notebooks/` | The training process with code and results |
+| `notebooks/` | The training process with code and results (`demo/training.html` is the same as a web page) |
 | `code/research_ecg/` | Main model: ECG recording + patient details |
 | `code/emidec/` | Heart MRI model |
 | `code/multimodal_demo/` | Data preparation and shared functions for PTB-XL |
-| `code/online_demo/` | How the demo files were made (it also needs the laptop demo, which is not here) |
 | `data/ptbxl/prepared/` | Patient details and labels of the 21,388 PTB-XL ECGs we used, ready for training |
 | `runs/` | Scores, and the ECG model's answers for the test ECGs |
 | `DATASETS.md` | Where to get the data, and the licences |
