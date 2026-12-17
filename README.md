@@ -25,6 +25,7 @@ AUROC: 0.5 is guessing and 1.0 is perfect. Both models sort patients into known 
 |---|---|
 | `demo/` | The demo. It runs in the browser: the main model with 42 test ECGs |
 | `demo/model-flow.html` | Every step of both models, from input to answer |
+| `figures/` | Flow diagrams of both models |
 | `notebooks/` | The training process with code and results |
 | `code/research_ecg/` | Main model: ECG recording + patient details |
 | `code/emidec/` | Heart MRI model |
