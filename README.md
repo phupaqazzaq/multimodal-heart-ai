@@ -17,13 +17,13 @@ AUROC: 0.5 is guessing and 1.0 is perfect. Both models sort patients into known 
 - **MRI model:** the gain is not proven with 100 patients. The other inputs without any MRI score 0.934, and the amount of damage drawn from the MRI alone scores 0.951 (an unplanned check). No joined model beat that.
 - Each model was tested only on patients from its own dataset, never on patients from another hospital or country.
 
-**Try it in your browser:** https://huggingface.co/spaces/phupaqazzaq/multimodal-heart-ai
+**Try both models in your browser:** https://huggingface.co/spaces/phupaqazzaq/multimodal-heart-ai
 
 ## What is here
 
 | Folder | What |
 |---|---|
-| `demo/` | The demo. It runs in the browser: the main model with 42 test ECGs |
+| `demo/` | The demo of the main model, with 42 test ECGs. It runs in the browser. Its heart MRI tab opens the online demo |
 | `demo/model-flow.html` | Every step of both models, from input to answer |
 | `figures/` | Flow diagrams of both models |
 | `notebooks/` | The training process with code and results (`demo/training.html` is the same as a web page) |
@@ -59,6 +59,6 @@ Not included: the full datasets, the trained PyTorch files, and the older models
 ## Data and method
 
 - PTB-XL: Wagner et al. 2020, https://doi.org/10.1038/s41597-020-0495-6 (CC BY 4.0). The demo holds 42 ECGs from its test set.
-- EMIDEC: Lalande et al. 2020, https://doi.org/10.3390/data5040089 (CC BY-NC-SA 4.0, research only). No images, model files or per-patient results are shared here.
+- EMIDEC: Lalande et al. 2020, https://doi.org/10.3390/data5040089 (CC BY-NC-SA 4.0, research only). No images, model files or per-patient results are in this repository. The online demo shows them under the same licence.
 - The ECG encoder follows resnet1d_wang in Strodthoff et al. 2021, https://doi.org/10.1109/JBHI.2020.3022989. It is our own code.
 - Licence: MIT for the code. The PTB-XL data keep their CC BY 4.0 licence. See `LICENSE`.

@@ -22,9 +22,12 @@ th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vert
 tr:last-child td{border-bottom:0}.yes{color:var(--link);font-weight:700}
 .track{display:block;height:6px;border-radius:3px;background:#2E3038;margin-top:6px;max-width:150px}.track i{display:block;height:100%;border-radius:3px;background:var(--accent)}.track.e i{background:#8A8F99}
 #plot{background:#fff;border-radius:6px;padding:8px;overflow-x:auto}#plot svg{display:block;width:100%;height:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.tabs a{color:var(--text);text-decoration:none;background:#24262C;border:1px solid var(--line);border-radius:5px;padding:9px 14px}.tabs a[aria-current]{background:#3A2A10;border-color:var(--accent);color:var(--link);font-weight:600}
+.strip{overflow-x:auto;background:#000;border-radius:6px}.strip img{display:block;max-width:none}ol,ul{padding-left:22px;max-width:70ch}li{margin:5px 0}
 @media(max-width:640px){.inputs{grid-template-columns:repeat(2,1fr)}th,td{padding:9px 8px;font-size:14px}h1{font-size:26px}}
 </style></head><body><main>
 <h1>Multimodal heart AI demo</h1>
+<nav class="tabs" aria-label="Choose a model"><a href="index.html" aria-current="page">ECG recording + details</a><a href="https://phupaqazzaq-multimodal-heart-ai.static.hf.space/mri.html">Heart MRI + ECG finding + details</a></nav>
 <p>One model reads two kinds of data from the <b>same patient</b>: the ECG (heart signal) recording, and the details: age, sex, height, weight and heart rate. It gives the chance that this ECG belongs to each of five diagnosis groups.</p>
 <p>On 2,158 test ECGs it scored <b>0.933</b>, against <b>0.930</b> for a model that reads the ECG only. The score is AUROC: 0.5 is guessing and 1.0 is perfect. The details themselves add only about 0.002, so the ECG does almost all the work.</p>
 <p class="warn"><b>Student research, not a medical device.</b> The model sorts a recording that already exists into groups. It does not forecast future illness.</p>
