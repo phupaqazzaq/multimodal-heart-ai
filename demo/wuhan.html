@@ -1,0 +1,191 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Heart research demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+:root{color-scheme:dark;--bg:#0F1013;--card:#1A1B20;--line:#2E3038;--text:#E8E8EA;--muted:#A3A6AE;--accent:#E8590C;--link:#FF9F5A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Inter,"Segoe UI",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:30px;line-height:1.2;margin:0 0 12px}h2{font-size:22px;margin:34px 0 8px}p{margin:8px 0;max-width:70ch}
+a{color:var(--link)}.muted{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;margin-top:16px}
+label{display:block;font-size:14px;color:var(--muted);margin:0 0 6px}
+select,input{width:100%;font:inherit;color:var(--text);background:#24262C;border:1px solid var(--line);border-radius:5px;padding:9px 11px}
+select:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 16px;margin-top:14px}
+button{font:inherit;color:var(--text);background:#3A3C44;border:0;border-radius:5px;padding:9px 14px;cursor:pointer;margin-top:14px}
+.warn{background:#3A2A10;border:1px solid var(--accent);border-radius:6px;padding:10px 14px}
+#status{font-size:14px;color:var(--muted);min-height:1.5em}#status.bad{color:#FF6B5A}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#202228;font-size:14px}
+tr:last-child td{border-bottom:0}.yes{color:var(--link);font-weight:700}
+.track{display:block;height:6px;border-radius:3px;background:#2E3038;margin-top:6px;max-width:150px}.track i{display:block;height:100%;border-radius:3px;background:var(--accent)}.track.e i{background:#8A8F99}
+#plot{background:#fff;border-radius:6px;padding:8px;overflow-x:auto}#plot svg{display:block;width:100%;height:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.tabs a{color:var(--text);text-decoration:none;background:#24262C;border:1px solid var(--line);border-radius:5px;padding:9px 14px}.tabs a[aria-current]{background:#3A2A10;border-color:var(--accent);color:var(--link);font-weight:600}
+.strip{overflow-x:auto;background:#000;border-radius:6px}.strip img{display:block;max-width:none}ol,ul{padding-left:22px;max-width:70ch}li{margin:5px 0}
+@media(max-width:640px){.inputs{grid-template-columns:repeat(2,1fr)}th,td{padding:9px 8px;font-size:14px}h1{font-size:26px}}
+</style></head><body><main>
+<h1>Heart research demo</h1>
+<nav class="tabs" aria-label="Choose a model"><a href="index.html">ECG recording + details</a><a href="https://phupaqazzaq-multimodal-heart-ai.static.hf.space/mri.html">Heart MRI + ECG finding + details</a><a href="wuhan.html" aria-current="page">Wuhan · ECG + ultrasound + details</a></nav>
+<section id="part-wuhan" aria-labelledby="wh-title">
+<style>
+#part-wuhan{color:#e8e8ea;font:16px/1.52 "Segoe UI",system-ui,sans-serif;--teal:#76ddc9;--quiet:#b4bbc6}
+#part-wuhan [hidden]{display:none!important}
+#part-wuhan h2{margin:6px 0 10px;font-size:clamp(24px,4vw,34px);line-height:1.2;max-width:710px}
+#part-wuhan h3{margin:0 0 5px;font-size:18px}
+#part-wuhan p{margin:6px 0 14px;max-width:74ch}
+#part-wuhan .wh-caption{color:var(--quiet);font-size:14px}
+#part-wuhan .wh-tag{font-size:12px;text-transform:uppercase;letter-spacing:.13em;font-weight:700;color:var(--teal)}
+#part-wuhan .wh-grid{display:grid;grid-template-columns:1.32fr 1fr;gap:26px;margin:24px 0}
+#part-wuhan .wh-panel{border:1px solid #393e47;border-radius:12px;background:#191c21;padding:18px;min-width:0}
+#part-wuhan .wh-picker{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 16px}
+#part-wuhan button,#part-wuhan .wh-open{font:inherit;cursor:pointer;border:1px solid #484d56;border-radius:7px;padding:7px 12px;background:#22262d;color:#edeff1;width:auto;margin:0;display:inline-block}
+#part-wuhan button[aria-pressed=true]{color:#092c26;background:var(--teal);border-color:var(--teal);font-weight:650}
+#part-wuhan .wh-input{border-left:3px solid var(--teal);padding:5px 12px;margin:14px 0;background:#1d292b}
+#part-wuhan .wh-input[data-off=true]{border-color:#646b75;background:transparent;color:#9fa6b0}
+#part-wuhan .wh-input p{margin:3px 0;font-size:14px}
+#part-wuhan .wh-input span{float:right;color:var(--teal);font-size:14px}
+#part-wuhan .wh-total{font-size:26px;font-weight:650;color:var(--teal);margin-top:14px}
+#part-wuhan img{display:block;width:100%;height:auto;border-radius:6px}
+#part-wuhan summary{cursor:pointer;color:#ffb783;font-weight:600;margin:16px 0 6px}
+#part-wuhan a{color:#ffb783}
+#part-wuhan .wh-bar{display:flex;gap:4px;margin:8px 0}
+#part-wuhan .wh-bar i{flex:1;height:9px;border-radius:2px;background:#383d45}
+#part-wuhan .wh-bar i.on{background:var(--teal)}
+#part-wuhan .wh-file{font-size:14px;max-width:100%;padding:8px 0;display:block}
+@media(max-width:740px){#part-wuhan .wh-grid{grid-template-columns:1fr;gap:14px}}
+</style>
+<div class="wh-tag">Wuhan heart study · 77 matched people</div>
+<h2 id="wh-title">Do heart recordings improve on patient details alone?</h2>
+<p>Each person has a single-lead electrocardiogram (ECG), a heart ultrasound and a spreadsheet row. We matched them by subject number, then left the number out of the model.</p>
+<p class="wh-caption">The study groups 60 people with the spreadsheet code S (sinus rhythm) as normal and 17 with other codes as ill. A normal rhythm alone cannot establish overall health.</p>
+<div class="wh-grid">
+<div class="wh-panel">
+<h3>Explore the six versions</h3>
+<div class="wh-picker" role="group" aria-label="Select model inputs"></div>
+<div class="wh-input"><span></span><b>Patient details</b><p></p></div>
+<div class="wh-input"><span></span><b>Electrical recording</b><p>Heart rate, unevenness of beat spacing and share of early beats.</p></div>
+<div class="wh-input"><span></span><b>Mitral-valve ultrasound</b><p>Five cropped motion-mode frames become five image measurements.</p></div>
+<div aria-live="polite">
+<div class="wh-total"></div><div class="wh-bar" aria-hidden="true"></div>
+<p class="wh-question"></p>
+<p class="wh-score wh-caption"></p>
+</div>
+</div>
+<div>
+<h3>One person, two recordings</h3>
+<div class="wh-picture" hidden><img alt="Cropped motion-mode ultrasound above the same person's electrical trace">
+<p class="wh-caption">Top · Structure depth changes over time. Bottom · Five seconds of electrical activity. The excerpts have different time scales.</p></div>
+<div class="wh-placeholder">
+<svg viewBox="0 0 400 189" role="img" aria-label="Illustration of valve motion above electrical activity. Selected inputs light up." style="width:100%;display:block;background:#171c22;border-radius:10px">
+<defs>
+<pattern id="mesh" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#35404b" fill="none"/></pattern>
+<path id="motion" d="M0 55H12L18 32L32 52L42 39L49 55H80 M0 57H12L18 76L32 60L42 69L49 57H80"/>
+<path id="beat" d="M0 149H7Q12 139 17 149H21L24 154L28 114L32 163L36 149H43Q54 130 65 149H80"/>
+</defs>
+<rect x="16" y="27" width="368" height="56" fill="url(#mesh)"/>
+<rect x="16" y="111" width="368" height="61" fill="url(#mesh)"/>
+<g id="motion-layer" color="#f6bc83"><text x="16" y="20" fill="currentColor" font-size="13">Ultrasound · valve motion</text>
+<g transform="translate(20 0) scale(1.12 1)" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" fill="none">
+<use href="#motion"/><use href="#motion" x="80"/><use href="#motion" x="160"/><use href="#motion" x="240"/></g></g>
+<g id="beat-layer" color="#76ddc9"><text x="16" y="104" fill="currentColor" font-size="13">ECG · electrical activity</text>
+<g transform="translate(20 0) scale(1.12 1)" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" fill="none">
+<use href="#beat"/><use href="#beat" x="80"/><use href="#beat" x="160"/><use href="#beat" x="240"/></g></g>
+</svg>
+<p class="wh-caption">Illustration only. The two traces light up when you select the corresponding inputs.</p>
+</div>
+<h3>What should we compare?</h3>
+<p>Select <b>Details</b>, then <b>All three</b>. The difference measures what both recordings add together. It leaves open how much the ultrasound contributes beyond the ECG and details.</p>
+<p class="wh-result wh-caption" role="status">The software test used ten people. Its scores are hidden.</p>
+<details><summary>Load local study results</summary>
+<label for="wh-file">Choose the Wuhan <b>meeting.html</b> file. Your browser reads it locally.</label>
+<input class="wh-file" id="wh-file" type="file" accept=".html">
+<p class="wh-caption wh-message" role="status"></p>
+</details>
+</div></div>
+<details><summary>How do images and numbers become one score?</summary>
+<p>A frozen ResNet-18 image model describes each cropped frame. We average the five descriptions. Principal component analysis summarizes the variation in the training images with five numbers. A logistic regression combines the selected inputs into a single ranking score. The selector explains each fitted version using saved results.</p></details>
+<details><summary>How fair is the comparison?</summary>
+<p>We split people into five groups and held each group out in turn. All versions use the same groups. We repeat this five times. Each training group determines how to fill missing values, scale the inputs and compress the images.</p>
+<p>The area under the receiver operating characteristic curve (AUROC) measures how often a randomly chosen ill person ranks above a normal one. Chance is 0.5 and perfect ranking is 1. We resample people together across versions to estimate a 95% range. Small samples, mixed conditions and age differences limit interpretation.</p>
+<p class="wh-control"></p></details>
+<details><summary>What did the original study show?</summary>
+<p>The <a href="https://doi.org/10.1038/s41597-025-05287-z" target="_blank" rel="noopener noreferrer">Wuhan dataset paper</a> describes 85 people. It checked heart rates derived from body vibrations against electrical measurements. Our question concerns group labels in the 77 matched cases. The other demo tabs use separate patient groups.</p></details>
+<script>
+(() => {
+ const root=document.getElementById('part-wuhan');
+ const el=selector=>root.querySelector(selector);
+ const versions=[
+  ['Age',1,0,0,'How much can age alone explain?'],
+  ['Details',4,0,0,'This is the reference for the main comparison.'],
+  ['ECG',0,3,0,'How well can rhythm measures separate the groups?'],
+  ['Ultrasound',0,0,5,'What can the images show on their own?'],
+  ['ECG + ultrasound',0,3,5,'How do both recordings perform together?'],
+  ['All three',4,3,5,'Do both recordings improve ranking beyond details alone?']
+ ];
+ let selected=5, results=null;
+ const buttons=versions.map(([label],i)=>{
+  const b=document.createElement('button');
+  b.type='button'; b.textContent=label;
+  b.onclick=()=>show(i);
+  el('.wh-picker').append(b);
+  return b;
+ });
+ function show(i){
+  selected=i;
+  const [label,d,e,u,question]=versions[i];
+  el('#motion-layer').style.opacity=u?'1':'0.26';
+  el('#beat-layer').style.opacity=e?'1':'0.26';
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  root.querySelectorAll('.wh-input').forEach((node,j)=>{
+   const n=[d,e,u][j];
+   node.dataset.off=String(n===0);
+   node.querySelector('span').textContent=n?String(n):'Excluded';
+  });
+  el('.wh-input p').textContent=d===1?'Age in years.':'Age, sex, height and weight.';
+  const n=d+e+u;
+  el('.wh-total').textContent=n+(n===1?' input':' inputs')+' → one score';
+  el('.wh-bar').replaceChildren(...Array.from({length:12},(_,j)=>{
+   const part=document.createElement('i');if(j<n)part.className='on';return part;
+  }));
+  el('.wh-question').textContent=question;
+  el('.wh-score').textContent=results?label+' · Mean AUROC '+results[i][0]+' · 95% range '+results[i][1]:'Choose a version to see which measurements it uses.';
+ }
+ function picture(src){
+  const img=el('img');
+  img.onload=()=>{el('.wh-picture').hidden=false;el('.wh-placeholder').hidden=true};
+  img.onerror=()=>{el('.wh-picture').hidden=true;el('.wh-placeholder').hidden=false};
+  img.src=src;
+ }
+
+ el('#wh-file').onchange=async event=>{
+  const file=event.target.files[0];if(!file)return;
+  try{
+   if(file.size>2000000)throw Error();
+   const source=await file.text();
+   if(!source.includes('Wuhan heart study | Meeting notes'))throw Error();
+   const match=source.match(/src="(data:image\/png;base64,[A-Za-z0-9+/=]+)"/);
+   if(!match)throw Error();
+   const test=source.includes('Test run only');
+   const table=Array.from(source.matchAll(/<tr><th>([^<]+)<\/th><td>[^<]*<\/td><td>([^<]+)<\/td><td>([^<]+)<\/td><\/tr>/g));
+   const expected=['Age','Details','Electrocardiogram','Ultrasound','Both recordings','All three'];
+   if(table.length!==6||table.some((r,i)=>r[1]!==expected[i]))throw Error();
+   const headline=source.match(/<aside><b>([^<]+)<\/b><p>([^<]+)<\/p>/);
+   const counts=source.match(/<b>(\d+) matched people<\/b> out of (\d+) selected/);
+   const control=source.match(/The average across 20 shuffles was [0-9.]+/);
+   if(!headline||!counts||(!test&&(!control||counts[2]!=='77')))throw Error();
+   results=test?null:table.map(r=>r.slice(2));
+   el('.wh-result').textContent=test?'Ten-person software test · Scores hidden':
+    counts[1]+' people used. '+headline[1].replace('&nbsp;',' ')+' · '+headline[2];
+   el('.wh-control').textContent=test?'':control[0]+' Chance is about 0.5.';
+   el('.wh-message').textContent='Loaded locally from '+file.name;
+   picture(match[1]);show(selected);
+  }catch{
+   el('.wh-message').textContent='Could not read this file. Choose meeting.html from the Wuhan run. The display has kept its previous values.';
+  }
+ };
+ show(selected);
+})();
+</script>
+</section></main></body></html>

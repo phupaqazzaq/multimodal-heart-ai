@@ -1,6 +1,6 @@
 # Multimodal heart AI
 
-Student research by Natdanai Chuwong-apichat. Two models that each combine several kinds of heart data from the same patient.
+Student research by Natdanai Chuwong-apichat. Two browser prediction demos and a Wuhan study comparing six combinations of inputs. Each study uses a separate group of people.
 
 **This is not a medical device.** Most of the code was made with an AI assistant (Claude), and no doctor has checked the results.
 
@@ -14,10 +14,16 @@ AUROC: 0.5 is guessing and 1.0 is perfect. Both models sort patients into known 
 **What the scores do and do not show**
 
 - **ECG model:** in a fair test with the same training, the details themselves add about 0.002 (95% range +0.0004 to +0.0041, 4 of 5 runs). That is only just above zero. The ECG does almost all the work, because doctors defined the five groups from the ECG.
-- **MRI model:** the gain is not proven with 100 patients. The other inputs without any MRI score 0.934, and the amount of damage drawn from the MRI alone scores 0.951 (an unplanned check). No joined model beat that.
+- **MRI model:** the gain is uncertain with 100 patients. The other inputs without any MRI score 0.934, and the amount of damage drawn from the MRI alone scores 0.951 (an unplanned check). No joined model beat that.
 - Each model was tested only on patients from its own dataset, never on patients from another hospital or country.
 
 **Try both models in your browser:** https://huggingface.co/spaces/phupaqazzaq/multimodal-heart-ai
+
+## Wuhan study · electrocardiogram, ultrasound and details
+
+[Explore all six input combinations](https://phupaqazzaq-multimodal-heart-ai.static.hf.space/wuhan.html). Compare **Details** with **All three** to see how the same person's recordings enter the model. The page uses a schematic illustration. The ten-person software check provides no performance estimate for the full cohort.
+
+The [Wuhan dataset paper](https://doi.org/10.1038/s41597-025-05287-z) describes 85 participants. We matched 77 people with a mitral-valve recording, an electrical trace and a spreadsheet row. The optional local viewer reads a Wuhan meeting file in the browser.
 
 ## What is here
 

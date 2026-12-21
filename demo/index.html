@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Multimodal heart AI demo</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Heart research demo</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.wasm.min.js"></script>
 <style>
@@ -26,10 +26,10 @@ tr:last-child td{border-bottom:0}.yes{color:var(--link);font-weight:700}
 .strip{overflow-x:auto;background:#000;border-radius:6px}.strip img{display:block;max-width:none}ol,ul{padding-left:22px;max-width:70ch}li{margin:5px 0}
 @media(max-width:640px){.inputs{grid-template-columns:repeat(2,1fr)}th,td{padding:9px 8px;font-size:14px}h1{font-size:26px}}
 </style></head><body><main>
-<h1>Multimodal heart AI demo</h1>
-<nav class="tabs" aria-label="Choose a model"><a href="index.html" aria-current="page">ECG recording + details</a><a href="https://phupaqazzaq-multimodal-heart-ai.static.hf.space/mri.html">Heart MRI + ECG finding + details</a></nav>
-<p>One model reads two kinds of data from the <b>same patient</b>: the ECG (heart signal) recording, and the details: age, sex, height, weight and heart rate. It gives the chance that this ECG belongs to each of five diagnosis groups.</p>
-<p>On 2,158 test ECGs it scored <b>0.933</b>, against <b>0.930</b> for a model that reads the ECG only. The score is AUROC: 0.5 is guessing and 1.0 is perfect. The details themselves add only about 0.002, so the ECG does almost all the work.</p>
+<h1>Heart research demo</h1>
+<nav class="tabs" aria-label="Choose a model"><a href="index.html" aria-current="page">ECG recording + details</a><a href="https://phupaqazzaq-multimodal-heart-ai.static.hf.space/mri.html">Heart MRI + ECG finding + details</a><a href="wuhan.html">Wuhan · ECG + ultrasound + details</a></nav>
+<p>The main study uses two inputs from the <b>same patient</b>: the ECG (heart signal) recording, and the details: age, sex, height, weight and heart rate. It gives the chance that this ECG belongs to each of five diagnosis groups.</p>
+<p>On 2,158 test ECGs it scored <b>0.933</b>, against <b>0.930</b> for a model that reads the ECG only. The area under the receiver operating characteristic curve (AUROC) measures ranking. Chance is 0.5 and perfect ranking is 1. With training matched, details improved the average score by <b>0.0022</b> and helped in four of five runs. The MRI tab uses different people.</p>
 <p class="warn"><b>Student research, not a medical device.</b> The model sorts a recording that already exists into groups. It does not forecast future illness.</p>
 <p>It is often wrong: it gets all five groups right for about 6 in 10 test ECGs. The list below includes patients it gets wrong.</p>
 <p><a href="model-flow.html">See how the model works, step by step</a><br><a href="training.html">See how it was trained</a></p>
