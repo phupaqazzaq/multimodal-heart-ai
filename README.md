@@ -1,37 +1,51 @@
 # Multimodal heart AI
 
-Student research by Natdanai Chuwong-apichat. Two browser prediction demos and a Wuhan study comparing six combinations of inputs. Each study uses a separate group of people.
+Student research by Natdanai Chuwong-apichat. Three separate studies that use different people and are not connected. Inside each study, all inputs of one example come from the same person.
 
-**This is not a medical device.** Most of the code was made with an AI assistant (Claude), and no doctor has checked the results.
+**This is not a medical device.** Most of the code was made with AI assistants (Claude and ChatGPT), and no doctor has checked the results.
 
 | Model | Data | Score (AUROC) | Without the extra data |
 |---|---|---|---|
 | ECG recording + patient details (main) | PTB-XL, 21,388 ECGs | 0.933 | 0.930, ECG only |
 | Heart MRI + ECG finding, blood tests and details | EMIDEC, 100 labelled patients | 0.938 | 0.902, MRI only |
+| Heart ultrasound images + ECG recording + details (new) | Wuhan, 77 people | 0.859 | 0.750, details only |
 
-AUROC: 0.5 is guessing and 1.0 is perfect. Both models sort patients into known groups; they do not forecast future illness.
+AUROC: 0.5 is guessing and 1.0 is perfect. The models sort patients into known groups; they do not forecast future illness.
 
 **What the scores do and do not show**
 
 - **ECG model:** in a fair test with the same training, the details themselves add about 0.002 (95% range +0.0004 to +0.0041, 4 of 5 runs). That is only just above zero. The ECG does almost all the work, because doctors defined the five groups from the ECG.
 - **MRI model:** the gain is uncertain with 100 patients. The other inputs without any MRI score 0.934, and the amount of damage drawn from the MRI alone scores 0.951 (an unplanned check). No joined model beat that.
+- **Ultrasound model:** the gain is not proven with 17 ill people, and the images did not help here (details below).
 - Each model was tested only on patients from its own dataset, never on patients from another hospital or country.
 
-**Try both models in your browser:** https://huggingface.co/spaces/phupaqazzaq/multimodal-heart-ai
+**Try the demos in your browser:** https://huggingface.co/spaces/phupaqazzaq/multimodal-heart-ai
 
-## Wuhan study · electrocardiogram, ultrasound and details
+## Heart ultrasound + ECG recording + details (Wuhan)
 
-[Explore all six input combinations](https://phupaqazzaq-multimodal-heart-ai.static.hf.space/wuhan.html). Compare **Details** with **All three** to see how the same person's recordings enter the model. The page uses a schematic illustration. The ten-person software check provides no performance estimate for the full cohort.
+One model reads heart ultrasound images, a single-lead ECG recording and the age, sex, height and weight of the same person. It gives one score: does this person belong to the ill or the normal group? 77 people, 17 of them ill, 5-fold cross-validation repeated 5 times.
 
-The [Wuhan dataset paper](https://doi.org/10.1038/s41597-025-05287-z) describes 85 participants. We matched 77 people with a mitral-valve recording, an electrical trace and a spreadsheet row. The optional local viewer reads a Wuhan meeting file in the browser.
+| Inputs | Score (AUROC) | 95% range |
+|---|---|---|
+| Age only | 0.809 | 0.689 to 0.910 |
+| Details | 0.750 | 0.598 to 0.880 |
+| ECG | 0.797 | 0.620 to 0.949 |
+| Ultrasound images | 0.582 | 0.441 to 0.722 |
+| ECG + ultrasound images | 0.806 | 0.644 to 0.941 |
+| All three | 0.859 | 0.740 to 0.957 |
+
+- All three scored 0.109 higher than the details alone (95% range -0.033 to +0.271). The range includes zero, so **the gain is not proven**.
+- **The images did not help here.** In an extra, unplanned check, the ECG and details without the images scored 0.883.
+- [Compare the six versions online](https://phupaqazzaq-multimodal-heart-ai.static.hf.space/wuhan.html). The page shows one example person and the scores of the whole group. It does not give an answer for a chosen person.
+- Data: [Zhan et al. 2025, Scientific Data](https://doi.org/10.1038/s41597-025-05287-z), CC BY 4.0, [download](https://doi.org/10.6084/m9.figshare.28416896). We cropped the example picture. "Normal" means a normal heart rhythm in the dataset, which does not prove good health.
 
 ## What is here
 
 | Folder | What |
 |---|---|
-| `demo/` | The demo of the main model, with 42 test ECGs. It runs in the browser. Its heart MRI tab opens the online demo |
-| `demo/model-flow.html` | Every step of both models, from input to answer |
-| `figures/` | Flow diagrams of both models |
+| `demo/` | The demo of the main model, with 42 test ECGs. It runs in the browser. Its heart MRI tab opens the online demo. `wuhan.html` shows the ultrasound study |
+| `demo/model-flow.html` | Every step of the ECG and MRI models, from input to answer |
+| `figures/` | Flow diagrams of the ECG and MRI models |
 | `notebooks/` | The training process with code and results (`demo/training.html` is the same as a web page) |
 | `code/research_ecg/` | Main model: ECG recording + patient details |
 | `code/emidec/` | Heart MRI model |
@@ -60,7 +74,7 @@ Use Python 3.11 and an NVIDIA graphics card. Download the data first (see `DATAS
     python code/emidec/mri_fusion.py train                                # heart MRI model
     python code/emidec/mri_fusion.py evaluate
 
-Not included: the full datasets, the trained PyTorch files, and the older models that read the ECG as a picture. The trained ECG model is in `demo/` in ONNX format.
+Not included: the full datasets, the code of the ultrasound study, the trained PyTorch files, and the older models that read the ECG as a picture. The trained ECG model is in `demo/` in ONNX format.
 
 ## Data and method
 

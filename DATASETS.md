@@ -8,6 +8,7 @@ It holds the PTB-XL ECGs shown in the demo, and the table of patient details and
 | PTB-XL 1.0.3 | https://physionet.org/content/ptb-xl/1.0.3/ | CC BY 4.0 | No | `data/ptbxl/raw/ptb-xl-1.0.3/` (rename the unzipped folder, so that `records100/` is directly inside) | Main multimodal model (ECG + details) |
 | PTB-XL+ 1.0.1 | https://physionet.org/content/ptb-xl-plus/1.0.1/ | CC BY 4.0 | No | `data/ptbxl/plus/12sl_features.csv` (one file from its `features/` folder) | Extra ECG measurements |
 | EMIDEC 1.0.1 | https://emidec.com/dataset | CC BY-NC-SA 4.0, non-commercial research only | No, but you must agree to the terms | `data/emidec/train/` and `data/emidec/test/` (unzip each file there) | Heart MRI + ECG finding + details |
+| Wuhan heart dataset ("A Multi-Pathology Ballistocardiogram Dataset") | https://doi.org/10.6084/m9.figshare.28416896 | CC BY 4.0 | No | Its code is not in this repository | Heart ultrasound + ECG recording + details |
 
 Used only in earlier or side work, not in this repository:
 
