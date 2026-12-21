@@ -62,7 +62,7 @@ tr:last-child td{border-bottom:0}.yes{color:var(--link);font-weight:700}
 <p class="wh-caption">The study groups 60 people with the spreadsheet code S (sinus rhythm) as normal and 17 with other codes as ill. A normal rhythm alone cannot establish overall health.</p>
 <div class="wh-grid">
 <div class="wh-panel">
-<h3>Explore the six versions</h3>
+<h3>Explore the six planned comparisons</h3>
 <div class="wh-picker" role="group" aria-label="Select model inputs"></div>
 <div class="wh-input"><span></span><b>Patient details</b><p></p></div>
 <div class="wh-input"><span></span><b>Electrical recording</b><p>Heart rate, unevenness of beat spacing and share of early beats.</p></div>
@@ -97,10 +97,11 @@ tr:last-child td{border-bottom:0}.yes{color:var(--link);font-weight:700}
 </div>
 <h3>What should we compare?</h3>
 <p>Select <b>Details</b>, then <b>All three</b>. The difference shows what both recordings add together.</p>
-<p class="wh-result"><b>All three scored 0.109 higher than the details alone, but this gain is not proven</b> (95% range −0.033 to +0.271).</p>
-<p>We saw no gain from the images. In an extra, unplanned check, the ECG and details without them scored 0.883. This difference is uncertain too (−0.023, 95% range −0.074 to +0.021).</p>
-<p>The ill people are 20 years older on average, so the model may partly detect age.</p>
-
+<p class="wh-result"><b>All three scored 0.109 higher than details alone. This gain is not proven</b> (95% range −0.033 to +0.271).</p>
+<h3>Did ultrasound add anything?</h3>
+<p>We checked two extra combinations after the main analysis. ECG with details scored <b>0.8825</b>. Ultrasound with details scored <b>0.7224</b>.</p>
+<p>Adding ultrasound to ECG and details changed the score from 0.8825 to 0.8594, a difference of −0.0231. The 95% range from −0.074 to +0.021 leaves room for a loss or a small gain.</p>
+<p>The illness group was about 20 years older on average. Age alone may explain part of the separation. The buttons show results for the group, not an individual diagnosis.</p>
 </div></div>
 <details><summary>How do images and numbers become one score?</summary>
 <p>A frozen ResNet-18 image model describes each cropped frame. We average the five descriptions. Principal component analysis summarizes the variation in the training images with five numbers. A logistic regression combines the selected inputs into a single ranking score. The selector explains each fitted version using saved results.</p></details>
