@@ -47,7 +47,7 @@ One model reads heart ultrasound images, a single-lead ECG recording and the age
 |---|---|
 | `demo/` | The demo of the main model, with 42 test ECGs. It runs in the browser. Its heart MRI tab opens the online demo. `wuhan.html` shows the ultrasound study |
 | `demo/model-flow.html` | Every step of the ECG and MRI models, from input to answer |
-| `figures/` | Flow diagrams of the ECG and MRI models |
+| `figures/` | Flow diagrams of the ECG and MRI models, and one ultrasound and ECG example from the Wuhan study |
 | `notebooks/` | The training process with code and results (`demo/training.html` is the same as a web page) |
 | `code/research_ecg/` | Main model: ECG recording + patient details |
 | `code/emidec/` | Heart MRI model |
@@ -83,4 +83,4 @@ Not included: the full datasets, the code of the ultrasound study, the trained P
 - PTB-XL: Wagner et al. 2020, https://doi.org/10.1038/s41597-020-0495-6 (CC BY 4.0). The demo holds 42 ECGs from its test set.
 - EMIDEC: Lalande et al. 2020, https://doi.org/10.3390/data5040089 (CC BY-NC-SA 4.0, research only). No images, model files or per-patient results are in this repository. The online demo shows them under the same licence.
 - The ECG encoder follows resnet1d_wang in Strodthoff et al. 2021, https://doi.org/10.1109/JBHI.2020.3022989. It is our own code.
-- Licence: MIT for the code. The PTB-XL data keep their CC BY 4.0 licence. See `LICENSE`.
+- Licence: MIT for the code. The PTB-XL and Wuhan data keep their CC BY 4.0 licence. See `LICENSE`.
