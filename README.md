@@ -16,7 +16,7 @@ AUROC: 0.5 is guessing and 1.0 is perfect. The models sort patients into known g
 
 - **ECG model:** in a fair test with the same training, the details themselves add about 0.002 (95% range +0.0004 to +0.0041, 4 of 5 runs). That is only just above zero. The ECG does almost all the work, because doctors defined the five groups from the ECG.
 - **MRI model:** the gain is uncertain with 100 patients. The other inputs without any MRI score 0.934, and the amount of damage drawn from the MRI alone scores 0.951 (an unplanned check). No joined model beat that.
-- **Ultrasound model:** the gain is not proven with 17 ill people, and we saw no gain from the images (details below).
+- **Ultrasound model:** the gain is not proven with 17 ill people, and the contribution of the images is uncertain (details below).
 - Each model was tested only on patients from its own dataset, never on patients from another hospital or country.
 
 **Try the demos in your browser:** https://huggingface.co/spaces/phupaqazzaq/multimodal-heart-ai
@@ -33,15 +33,13 @@ One model reads heart ultrasound images, a single-lead ECG recording and the age
 | Ultrasound images | 0.582 | 0.441 to 0.722 |
 | ECG + ultrasound images | 0.806 | 0.644 to 0.941 |
 | All three | 0.859 | 0.740 to 0.957 |
-| Extra check, not planned: details + ultrasound images | 0.722 | 0.585 to 0.842 |
-| Extra check, not planned: ECG + details | 0.883 | 0.777 to 0.969 |
 
 - All three scored 0.109 higher than the details alone (95% range -0.033 to +0.271). The range includes zero, so **the gain is not proven**.
-- **What the images add is uncertain.** We saw no gain from them. Adding them to the ECG and details changed the score by -0.023 (95% range -0.074 to +0.021).
+- **What the images add is uncertain.** The main comparison adds both ECG and ultrasound, so it cannot isolate the contribution of the images.
 - **Age is a weakness.** The ill people are 20 years older on average, so the model may partly detect age.
 - The image network (ResNet-18, trained on everyday photos) stays fixed. Only the last step, logistic regression, learns to separate ill from normal.
-- [Compare the six versions online](https://phupaqazzaq-multimodal-heart-ai.static.hf.space/wuhan.html). The page shows one example person and the scores of the whole group. It does not give an answer for a chosen person.
-- Data: [Zhan et al. 2025, Scientific Data](https://doi.org/10.1038/s41597-025-05287-z), CC BY 4.0, [download](https://doi.org/10.6084/m9.figshare.28416896). We cropped the example picture. "Normal" means a normal heart rhythm in the dataset, which does not prove good health.
+- [Explore the 77 people and compare the six planned models](https://phupaqazzaq-multimodal-heart-ai.static.hf.space/wuhan.html#compare). Choose a person to see both recordings. Change a detail or an ECG measure to see how the two answers respond. The model uses heart rate, unevenness of beat spacing and the share of early beats from the electrical signal.
+- Data: [Zhan et al. 2025, Scientific Data](https://doi.org/10.1038/s41597-025-05287-z), CC BY 4.0, [download](https://doi.org/10.6084/m9.figshare.28416896). We cropped the ultrasound images and plotted the first five seconds of each ECG. "Normal" means a normal heart rhythm in the dataset, which does not prove good health.
 
 ## What is here
 
